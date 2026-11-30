@@ -15,3 +15,6 @@ respaldos/
 reportes/places/progreso.json
 reportes/precios/lista.json
 reportes/hotspots/catalogo.json
+
+votos_local.json
+votos_local.json.tmp

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2a4a">
+<title>Plan de SOBRES · Vota</title>
+<meta name="description" content="Un plan armado por SOBRES. Pon tu nombre y vota si te lanzas.">
+<meta property="og:title" content="Después del examen, tacos en Santa Fe · SOBRES">
+<meta property="og:description" content="¿Te lanzas? Abre el plan y vota: ¡Sobres, me late! o No jalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QP6QKRDJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date()); gtag('config', 'G-4QP6QKRDJK');
+</script>
+<style>
+/* Página de votación de un plan fijo (30 nov 2026). Sólo se ve el plan y se vota: nada de editar ni compartir. */
+:root{--navy:#1b2a4a;--navy2:#243660;--coral:#ff6b57;--rojo:#c63d31;--azul1:#3a5795;--azul2:#4a6cb3;--hoja:#eef2f9;--ink:#1b2a4a;--mut:#5b6678;
+  --verde:#1d7a4e;--verdeF:#dcf3e4;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--navy);color:#fff;font-family:var(--sans)}
+body{background-color:var(--navy);background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:22px 22px}
+button,input{font:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:24px 20px calc(36px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.logo{font:400 30px/1 var(--serif);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo i{color:var(--coral)}
+.kick{font:700 12.5px/1 var(--sans);letter-spacing:.2em;color:var(--coral);text-transform:uppercase}
+h1{font:400 46px/1 var(--serif);letter-spacing:-.02em;margin:0 0 24px}
+h1 i{display:block;color:var(--coral)}
+.card{background:var(--hoja);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.65)}
+.cab{background:linear-gradient(135deg,var(--azul1),var(--azul2));padding:16px 20px 18px;color:#fff}
+.pills{display:flex;gap:8px;margin-bottom:10px}
+.pill{font:700 13px/1 var(--sans);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff}
+.pill.b{background:#fff;color:var(--azul1)}
+.cab h2{font:400 31px/1.08 var(--serif);margin:0;letter-spacing:-.01em}
+.cuerpo{padding:14px 20px 18px}
+.precio{font:800 22px/1.2 var(--sans);letter-spacing:-.01em;padding-bottom:10px;border-bottom:1px solid rgba(27,42,74,.12)}
+.paradas{list-style:none;margin:0;padding:0}
+.paradas li{display:grid;grid-template-columns:78px 1fr;gap:6px;padding:14px 0;border-bottom:1px solid rgba(27,42,74,.10)}
+.paradas li:last-child{border-bottom:0;padding-bottom:4px}
+.hora{font:500 15px/1.4 var(--sans);color:var(--mut)}
+.nom{font:800 17px/1.25 var(--sans)}
+.sub{font:500 14px/1.35 var(--sans);color:var(--mut);margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{font:700 12.5px/1 var(--sans);padding:7px 10px;border-radius:999px}
+.chip.gratis{background:var(--verdeF);color:var(--verde)}
+.chip.precio{background:#fff;color:var(--ink);border:1.5px solid rgba(27,42,74,.15)}
+.chip.sorpresa{background:#fde3df;color:var(--rojo)}
+/* votación */
+.vota{margin-top:26px}
+.vota h3{font:400 34px/1.05 var(--serif);margin:0 0 4px}
+.vivo{display:inline-flex;align-items:center;gap:7px;font:600 12.5px/1 var(--sans);color:rgba(255,255,255,.75)}
+.vivo b{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:late 1.8s infinite}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.botones{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:18px}
+.vota{animation:sube .45s cubic-bezier(.2,.8,.2,1)}
+.resTop{display:flex;align-items:center;justify-content:space-between;gap:10px;scroll-margin-top:16px}
+.resK{font:700 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+#resultados{scroll-margin-top:16px;margin-top:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:16px}
+.bv{position:relative;min-height:62px;border-radius:18px;border:2px solid transparent;font:800 17px/1.15 var(--sans);cursor:pointer;transition:transform .12s,background .2s,border-color .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.bv:active{transform:scale(.97)}
+.bv.si{background:var(--rojo);color:#fff;box-shadow:0 14px 26px -14px rgba(198,61,49,.9)}
+.bv.no{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.bv[aria-pressed="true"].si{background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,87,.35),0 14px 26px -14px rgba(198,61,49,.9)}
+.bv[aria-pressed="true"].no{background:#fff;color:var(--navy);border-color:#fff}
+.bv .n{font:800 15px/1 var(--sans);min-width:26px;height:26px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);padding:0 7px}
+.bv[aria-pressed="true"].no .n{background:rgba(27,42,74,.12)}
+.bv .ok{position:absolute;top:-9px;right:-6px;width:24px;height:24px;border-radius:50%;background:#3ddc84;color:#0b3b22;font:900 14px/24px var(--sans);text-align:center;display:none}
+.bv[aria-pressed="true"] .ok{display:block;animation:pop .35s cubic-bezier(.34,1.5,.64,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.barra{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);margin:18px 0 8px}
+.barra .s{background:linear-gradient(90deg,var(--rojo),var(--coral));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.barra .x{background:rgba(255,255,255,.55);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cuenta{display:flex;justify-content:space-between;font:600 14px/1.3 var(--sans);color:rgba(255,255,255,.85)}
+.cuenta b{font:800 22px/1 var(--sans);color:#fff;margin-right:4px}
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.lista{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px}
+.lista h4{margin:0 0 8px;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.lista.si h4{color:var(--coral)}
+.quien{display:flex;align-items:center;gap:8px;padding:5px 0;font:600 14.5px/1.2 var(--sans);animation:entra .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ini{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 12px/1 var(--sans);color:#fff}
+.yo{font:700 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 6px;border-radius:6px;margin-left:auto}
+.vacio{font:500 13px/1.35 var(--sans);color:rgba(255,255,255,.5)}
+.yoTxt{margin-top:14px;font:500 13px/1.4 var(--sans);color:rgba(255,255,255,.65)}
+.yoTxt button{background:none;border:0;color:var(--coral);font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+.msg{margin-top:10px;font:600 13.5px/1.35 var(--sans);color:#ffd2cb;min-height:18px}
+.pie{margin-top:38px}
+.pie p{font:400 30px/1.1 var(--serif);margin:0 0 16px}
+.pie .fila{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;text-decoration:none;font:800 20px/1 var(--sans);padding:16px 22px;border-radius:999px}
+.mini{font:600 12px/1.3 var(--sans);letter-spacing:.14em;color:rgba(255,255,255,.75)}
+/* nombre */
+.velo{position:fixed;inset:0;z-index:20;background:rgba(10,18,36,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
+@media (min-width:600px){.velo{align-items:center}}
+@keyframes fade{from{opacity:0}}
+.hoja{width:100%;max-width:520px;background:#fff;color:var(--ink);border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:600px){.hoja{border-radius:26px}}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+.hoja .k{font:700 12px/1 var(--sans);letter-spacing:.16em;color:var(--rojo);text-transform:uppercase}
+.hoja h3{font:400 34px/1.05 var(--serif);margin:8px 0 6px}
+.hoja p{font:500 14.5px/1.4 var(--sans);color:var(--mut);margin:0 0 16px}
+.hoja input{width:100%;height:56px;border-radius:16px;border:2px solid #d3d8e1;padding:0 16px;font:600 18px/1 var(--sans);color:var(--ink);outline:none}
+.hoja input:focus{border-color:var(--azul2)}
+.hoja .ir{width:100%;height:56px;margin-top:12px;border:0;border-radius:999px;background:var(--rojo);color:#fff;font:800 18px/1 var(--sans);cursor:pointer}
+.hoja .ir[disabled]{background:#c9cfd9}
+.nofound{text-align:center;padding:60px 10px}
+.nofound a{color:var(--coral)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function () {
+  // ── El plan (lo armó el fundador para su clase, 30 nov 2026). Sólo se ve y se vota. ──
+  var PLANES = {
+    examen: {
+      fecha: '2026-11-30', diaTxt: 'Lun 30 nov', diaLargo: 'lunes 30 de noviembre',
+      titulo1: 'Después del examen,', titulo2: 'tacos en Santa Fe.',
+      zona: 'Santa Fe', nombre: 'Examen y tacos en Santa Fe', precio: '$160 – $400 por persona',
+      paradas: [
+        { hora: '4:00 pm', nombre: 'Examen Finanzas Nancy', sub: 'Tec de Monterrey · Santa Fe', chips: [['gratis', 'Sin costo']] },
+        { hora: '5:30 pm', nombre: 'Tacos Juan · Santa Fe', sub: 'Taquería · Antonio Dovalí Jaime 75', chips: [['precio', '$160 – $400 p.p.'], ['sorpresa', 'Sorpresa SOBRES']] }
+      ]
+    }
+  };
+  var m = location.pathname.match(/^\/p\/([a-z0-9-]+)/i), id = (m && m[1]) || new URLSearchParams(location.search).get('p') || '';
+  id = String(id).toLowerCase();
+  var P = PLANES[id], app = document.getElementById('app');
+  var qa = /^(qa|qa_claude)$/.test(new URLSearchParams(location.search).get('utm_source') || '');
+  function ev(n, p) { try { if (!qa && window.gtag) gtag('event', n, Object.assign({ plan: id }, p || {})); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  if (!P) { app.innerHTML = '<div class="nofound"><a class="logo" href="/">sobres<i>.mx</i></a><h1 style="margin-top:30px">Este plan ya no está.</h1><p><a href="/">Arma uno nuevo en sobres.mx →</a></p></div>'; return; }
+
+  // Hoy en CDMX
+  var hoy = (function () { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return ''; } })();
+  var esHoy = hoy === P.fecha;
+  // Identidad local: un id por dispositivo (así cada quien cambia SU voto) y el nombre que escribió.
+  var LS = { get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var quien = LS.get('sobres_voto_id');
+  if (!/^[A-Za-z0-9_-]{8,48}$/.test(quien)) { quien = 'v' + Math.random().toString(36).slice(2) + Date.now().toString(36); LS.set('sobres_voto_id', quien); }
+  var S = { nombre: LS.get('sobres_voto_nombre'), votos: [], pidiendoNombre: false, enviando: false, msg: '' };
+  S.pidiendoNombre = !S.nombre;
+  var COLORES = ['#e2693f', '#4a6cb3', '#2c9a7f', '#9b59b6', '#d4a017', '#c63d31', '#3a8fb7', '#7a8b2f'];
+  function color(n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return COLORES[h % COLORES.length]; }
+  function inis(n) { var p = n.trim().split(/\s+/); return ((p[0] || '')[0] || '').toUpperCase() + ((p[1] || '')[0] || '').toUpperCase(); }
+  function mio() { var me = quien.slice(0, 6); for (var i = 0; i < S.votos.length; i++) if (S.votos[i].id === me) return S.votos[i]; return null; }
+
+  function pinta() {
+    var si = S.votos.filter(function (v) { return v.voto === 'sobres'; }), no = S.votos.filter(function (v) { return v.voto === 'nojalo'; });
+    var tot = si.length + no.length, yo = mio(), me = quien.slice(0, 6);
+    var fila = function (v) { return '<div class="quien"><span class="ini" style="background:' + color(v.nombre) + '">' + esc(inis(v.nombre)) + '</span>' + esc(v.nombre) + (v.id === me ? '<span class="yo">Tú</span>' : '') + '</div>'; };
+    app.innerHTML =
+      '<div class="top"><a class="logo" href="/" aria-label="Ir a sobres.mx">sobres<i>.mx</i></a><span class="kick">' + (esHoy ? 'Plan de hoy' : 'Plan del ' + esc(P.diaTxt)) + '</span></div>' +
+      '<article class="card" aria-label="' + esc(P.nombre) + '">' +
+        '<div class="cab"><div class="pills"><span class="pill b">' + (esHoy ? 'Hoy' : esc(P.diaTxt)) + '</span><span class="pill">' + esc(P.zona) + '</span></div><h2>' + esc(P.nombre) + '</h2></div>' +
+        '<div class="cuerpo"><div class="precio">' + esc(P.precio) + '</div><ol class="paradas">' +
+          P.paradas.map(function (s) { return '<li><span class="hora">' + esc(s.hora) + '</span><div><div class="nom">' + esc(s.nombre) + '</div><div class="sub">' + esc(s.sub) + '</div>' +
+            (s.chips.length ? '<div class="chips">' + s.chips.map(function (c) { return '<span class="chip ' + c[0] + '">' + esc(c[1]) + '</span>'; }).join('') + '</div>' : '') + '</div></li>'; }).join('') +
+        '</ol></div>' +
+      '</article>' +
+      '<div class="botones">' +
+        '<button class="bv si" data-v="sobres" aria-pressed="' + !!(yo && yo.voto === 'sobres') + '"' + (S.enviando ? ' disabled' : '') + '><span class="ok">✓</span>¡Sobres, me late!' + (yo ? ' <span class="n">' + si.length + '</span>' : '') + '</button>' +
+        '<button class="bv no" data-v="nojalo" aria-pressed="' + !!(yo && yo.voto === 'nojalo') + '"' + (S.enviando ? ' disabled' : '') + '><span class="ok">✓</span>No jalo' + (yo ? ' <span class="n">' + no.length + '</span>' : '') + '</button>' +
+      '</div>' +
+      '<div class="msg" role="status">' + esc(S.msg) + '</div>' +
+      // Los resultados del grupo aparecen en cuanto votas (antes sólo el plan y los dos botones).
+      (yo ? '<section class="vota" id="resultados" aria-label="Resultados del grupo">' +
+        '<div class="resTop"><span class="resK">Votación del grupo</span><span class="vivo"><b></b>En vivo</span></div>' +
+        '<div class="barra" aria-hidden="true"><span class="s" style="width:' + (tot ? si.length / tot * 100 : 0) + '%"></span><span class="x" style="width:' + (tot ? no.length / tot * 100 : 0) + '%"></span></div>' +
+        '<div class="cuenta"><span><b>' + si.length + '</b>' + (si.length === 1 ? 'se lanza' : 'se lanzan') + '</span><span><b>' + no.length + '</b>' + (no.length === 1 ? 'no jala' : 'no jalan') + '</span></div>' +
+        '<div class="listas">' +
+          '<div class="lista si"><h4>Se lanzan · ' + si.length + '</h4>' + (si.length ? si.map(fila).join('') : '<div class="vacio">Sé el primero en lanzarte.</div>') + '</div>' +
+          '<div class="lista"><h4>No jalan · ' + no.length + '</h4>' + (no.length ? no.map(fila).join('') : '<div class="vacio">Nadie todavía.</div>') + '</div>' +
+        '</div>' +
+        '<div class="yoTxt">Votaste como <b>' + esc(S.nombre) + '</b> · puedes cambiar tu voto cuando quieras · <button data-cambiar="1">Cambiar nombre</button></div>' +
+      '</section>' : '') +
+      '<footer class="pie"><p>¿Quién se lanza?<br>Arma el tuyo en 2 minutos.</p><div class="fila"><a class="cta" href="/">sobres.mx →</a><span class="mini">GRATIS · SIN APP · SIN CUENTA</span></div></footer>' +
+      (S.pidiendoNombre ? '<div class="velo"><form class="hoja" id="fNombre" autocomplete="on"><div class="k">Antes de votar</div><h3>¿Cómo te llamas?</h3><p>Tu nombre se ve junto a tu voto, para que todos sepan quién se lanza.</p>' +
+        '<input id="iNombre" name="nombre" autocomplete="given-name" maxlength="32" placeholder="Tu nombre" value="' + esc(S.nombre) + '" aria-label="Tu nombre">' +
+        '<button class="ir" id="bIr" type="submit"' + (S.nombre.trim().length >= 2 ? '' : ' disabled') + '>Entrar a votar</button></form></div>' : '');
+    var inp = document.getElementById('iNombre');
+    if (inp) { setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+      inp.addEventListener('input', function () { document.getElementById('bIr').disabled = inp.value.trim().length < 2; });
+      document.getElementById('fNombre').addEventListener('submit', function (e) { e.preventDefault(); var n = inp.value.replace(/\s+/g, ' ').trim().slice(0, 32); if (n.length < 2) return;
+        var cambio = S.nombre && S.nombre !== n; S.nombre = n; LS.set('sobres_voto_nombre', n); S.pidiendoNombre = false; ev('voto_nombre', {});
+        var y = mio(); if (cambio && y) votar(y.voto); else pinta(); }); }
+  }
+
+  function api(metodo, cuerpo) {
+    return fetch('/api/votos' + (metodo === 'GET' ? '?p=' + encodeURIComponent(id) : ''), metodo === 'GET' ? { cache: 'no-store' } :
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Error'); return j; }); });
+  }
+  function carga() { return api('GET').then(function (j) { var a = JSON.stringify(S.votos), b = JSON.stringify(j.votos || []); S.votos = j.votos || []; if (a !== b && !S.pidiendoNombre) pinta(); }).catch(function () {}); }
+  function votar(v) {
+    if (!S.nombre) { S.pidiendoNombre = true; pinta(); return; }
+    var y = mio(); if (y && y.voto === v && y.nombre === S.nombre) return;
+    S.enviando = true; S.msg = '';
+    // Se ve al instante; si el servidor falla, se regresa.
+    var antes = S.votos.slice(), me = quien.slice(0, 6), puesto = false;
+    S.votos = S.votos.map(function (x) { if (x.id === me) { puesto = true; return Object.assign({}, x, { voto: v, nombre: S.nombre }); } return x; });
+    if (!puesto) S.votos.push({ id: me, nombre: S.nombre, voto: v, t: Date.now() });
+    pinta();
+    var primero = !y;
+    setTimeout(function () { var r = document.getElementById('resultados'); if (r && primero) try { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+    api('POST', { p: id, quien: quien, nombre: S.nombre, voto: v }).then(function (j) { S.votos = j.votos || S.votos; S.enviando = false; ev('voto_emitido', { voto: v }); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} pinta(); })
+      .catch(function (e) { S.votos = antes; S.enviando = false; S.msg = (e && e.message) || 'No se pudo guardar tu voto. Intenta otra vez.'; pinta(); });
+  }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.getAttribute('data-v')) votar(b.getAttribute('data-v'));
+    else if (b.getAttribute('data-cambiar')) { S.pidiendoNombre = true; pinta(); }
+  });
+  ev('voto_plan_abierto', {});
+  pinta(); carga();
+  // En vivo: se actualiza cada 6 s mientras la página está a la vista (y deja de preguntar tras 30 min sin uso).
+  var desde = Date.now();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { desde = Date.now(); carga(); } });
+  app.addEventListener('click', function () { desde = Date.now(); });
+  setInterval(function () { if (!document.hidden && Date.now() - desde < 30 * 60 * 1000) carga(); }, 6000);
+})();
+</script>
+</body>
+</html>

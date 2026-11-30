@@ -132,7 +132,7 @@ test('los ids investigados viajan en el enlace compartido', () => {
 section('26c · Eventos con fecha (data/eventos.js)');
 
 test('cada evento trae fuente (URL), fecha de la nota y fechas de inicio o fin', () => {
-  const app = makeApp({});
+  const app = makeApp({}, { hoy: '2026-11-20' });   // (30 nov 2026) la cartelera cargada es de noviembre
   const ev = app.cat().filter(v => v.evento);
   assert(ev.length >= 8, 'sólo ' + ev.length + ' eventos');
   ev.forEach(v => {

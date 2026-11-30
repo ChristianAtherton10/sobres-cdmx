@@ -303,7 +303,27 @@ class H(SimpleHTTPRequestHandler):
         self.send_header('Content-Length', str(len(b)))
         self.end_headers(); self.wfile.write(b)
 
+    def _votos(self, metodo):
+        # Votaciones de un plan fijo (lib/votos.py). En local se guardan en un archivo, nunca en Redis.
+        sys.path.insert(0, os.path.join(ROOT, 'lib'))
+        import votos as V
+        if metodo == 'GET':
+            from urllib.parse import urlparse, parse_qs
+            L = V.lista(parse_qs(urlparse(self.path).query).get('p', [''])[0])
+            return self._json(404, {'error': 'Ese plan no existe'}) if L is None else self._json(200, {'votos': L})
+        try:
+            n = int(self.headers.get('Content-Length', 0))
+            b = json.loads(self.rfile.read(min(n, 4096)) or b'{}')
+        except Exception:
+            return self._json(400, {'error': 'json inválido'})
+        err, L = V.votar(b.get('p'), b.get('quien'), b.get('nombre'), b.get('voto'))
+        return self._json(400, {'error': err}) if err else self._json(200, {'votos': L})
+
     def do_GET(self):
+        if self.path.startswith('/api/votos'):
+            return self._votos('GET')
+        if self.path.startswith('/p/'):
+            self.path = '/votar.html'
         if self.path.startswith('/api/health'):
             return self._json(200, {'ok': True, 'redis': REDIS_ON,
                                     'users': len(STATE['users']), 'plans': len(STATE['plans'])})
@@ -323,6 +343,7 @@ class H(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if self.path.startswith('/api/votos'): return self._votos('POST')
         if self.path != '/api/mutate': return self._json(404, {'error': 'no'})
         try:
             n = int(self.headers.get('Content-Length', 0))

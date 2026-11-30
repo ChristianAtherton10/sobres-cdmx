@@ -30,6 +30,9 @@ function makeApp(stateOverrides = {}, opts = {}) {
   const azar = () => { semilla = (Math.imul(semilla, 1664525) + 1013904223) >>> 0; return semilla / 4294967296; };
   const MathS = Object.create(Math); MathS.random = azar;
   const cryptoS = { getRandomValues: a => { for (let i = 0; i < a.length; i++) a[i] = Math.floor(azar() * 4294967296); return a; } };
+  // opts.hoy ('AAAA-MM-DD'): fija el reloj de la app (mediodía en CDMX) para pruebas que dependen de la cartelera de un mes.
+  const D0 = opts.hoy ? new Date(opts.hoy + 'T18:00:00Z').getTime() : null;
+  const DateS = D0 ? class extends Date { constructor(...a) { if (a.length) super(...a); else super(D0); } static now() { return D0; } } : Date;
   const win = { innerWidth: opts.ancho || 1200, localStorage, crypto: cryptoS, addEventListener() {}, removeEventListener() {} };
   const doc = { hidden: false, addEventListener() {}, removeEventListener() {}, querySelectorAll: () => [] };
 
@@ -60,7 +63,7 @@ function makeApp(stateOverrides = {}, opts = {}) {
     // de siempre (?v=clasica), salvo las que piden un ancho de pantalla, que ven lo que vería esa pantalla.
     location: { search: opts.search !== undefined ? opts.search : (opts.ancho ? '' : '?v=clasica'), origin: 'https://sitio.test', pathname: '/' }, setTimeout: (fn) => { try { fn(); } catch(e) {} return 0; }, clearTimeout: () => {},
     setInterval: () => 0, clearInterval: () => {}, fetch: () => Promise.reject(new Error('sin red')),
-    console, Math: MathS, Date, JSON, URLSearchParams, crypto: cryptoS
+    console, Math: MathS, Date: DateS, JSON, URLSearchParams, crypto: cryptoS
   };
 
   // Cargar el catálogo real (define window.SOBRES_LUGARES)

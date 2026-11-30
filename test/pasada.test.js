@@ -14,7 +14,7 @@ const DATE = { who: 'date', groupSize: 2, vibes: ['romántico'], facilOpcion: 'r
 section('42 · Pasada profunda F1: planes con sentido y costo defendible');
 
 test('42.1 · un estadio, arena o foro sólo sale con un evento concreto (antes: cita en el Estadio GNP sin función)', () => {
-  const a = nueva({}); const C = a.cat();
+  const a = nueva({}, { hoy: '2026-11-20' }); const C = a.cat();   // (30 nov 2026) la cartelera cargada es de noviembre
   ['Estadio GNP Seguros', 'Palacio de los Deportes', 'Estadio Azteca'].forEach(n => { const v = C.find(x => x.n === n); if (v) assert(a.esSede(v) && !a.esRecomendable(v), n + ' se propone sin función'); });
   const ev = C.find(v => v.evento && /Estadio GNP|Palacio de los Deportes|Auditorio Nacional/.test(v.n)); assert(ev && !a.esSede(ev), 'el evento en la sede debe poder salir');
   [1, 2, 3, 4].forEach(sd => { const { ps } = busca(Object.assign({}, DATE, { aceptaSinPrecio: true }), { dseed: sd, rseed: sd * 3 });
@@ -22,7 +22,7 @@ test('42.1 · un estadio, arena o foro sólo sale con un evento concreto (antes:
 });
 
 test('42.2 · dos fichas de la misma sede cuentan como el mismo lugar; dos conciertos en la sede son dos actividades', () => {
-  const a = nueva({}); const C = a.cat();
+  const a = nueva({}, { hoy: '2026-11-20' }); const C = a.cat();   // (30 nov 2026) la cartelera cargada es de noviembre
   const sede = C.find(v => v.n === 'Auditorio Nacional'), evs = C.filter(v => v.evento && / · Auditorio Nacional$/.test(v.n));
   assert(sede && evs.length >= 2, 'faltan fichas del Auditorio');
   evs.forEach(e => assert(a.sedeDe(e) === a.sedeDe(sede) && a.mismoLugar(e, sede), e.n + ' no comparte sede'));
@@ -641,7 +641,8 @@ test('49.3 · «Ver otras opciones»: sólo cuando ya no hay 3 nuevas dentro de 
 });
 
 test('49.4 · si piden mariscos, todas las tandas son de mariscos: primero se amplía zona y presupuesto, nunca se cambia de cocina al pedir otras opciones', () => {
-  const a = nueva({ who: 'amigos', groupSize: 4, vibes: ['foodie'], facilOpcion: 'cenar', cocinas: ['mariscos'], budget: 'b600', zonas: ['roma'], planFrom: 14, planTo: 19 });
+  // (30 nov 2026) Fecha fija (viernes 20 nov): en lunes cierran varias marisquerías de la Roma y la prueba dependía del día.
+  const a = nueva({ who: 'amigos', groupSize: 4, vibes: ['foodie'], facilOpcion: 'cenar', cocinas: ['mariscos'], budget: 'b600', zonas: ['roma'], planFrom: 14, planTo: 19 }, { hoy: '2026-11-20' });
   assert(a.cocinasSel().join() === 'mariscos', 'la prueba supone que se puede elegir mariscos');
   const r0 = a.runSearch({ nueva: true }); let tandas = 0, ultima = null;
   for (let i = 0; i < 8; i++) { const r = a.state.results; if (r === ultima) break; ultima = r; tandas++;

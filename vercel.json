@@ -51,6 +51,21 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/votar.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/p/:id",
+      "destination": "/votar.html"
     }
   ]
 }
