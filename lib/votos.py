@@ -20,6 +20,9 @@ _MX = threading.Lock()
 PLANES = {'examen'}
 VOTOS = {'sobres', 'nojalo'}
 _CACHE = {}          # plan -> (momento, votos): evita leer Redis en cada consulta seguida
+# Votos de prueba que el fundador pidió borrar (30 nov 2026): (plan, inicio del id, momento exacto del voto).
+# Sólo ese registro exacto: si ese teléfono vuelve a votar, su voto nuevo sí cuenta.
+BORRAR = {('examen', 'vvav1k', 1796054028100), ('examen', 'vvkdhe', 1796054300784)}
 CACHE_S = 2.0
 
 
@@ -68,9 +71,16 @@ def lista(plan, fresco=False):
                 d[raw[i]] = json.loads(raw[i + 1])
             except Exception:
                 pass
+        for k in [k for k, v in d.items() if (plan, k[:6], v.get('t')) in BORRAR]:
+            d.pop(k, None)
+            try:
+                S._cmd('HDEL', PREFIJO + plan, k)
+            except Exception as e:
+                print('[votos] no se pudo borrar un voto de prueba:', e, flush=True)
     else:
         with _MX:
             d = _leer_archivo().get(plan, {})
+        d = {k: v for k, v in d.items() if (plan, k[:6], v.get('t')) not in BORRAR}
     out = sorted(({'id': k[:6], 'nombre': v.get('nombre', ''), 'voto': v.get('voto'), 't': v.get('t', 0)}
                   for k, v in d.items() if v.get('voto') in VOTOS), key=lambda x: x['t'])
     _CACHE[plan] = (ahora, out)

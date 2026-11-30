@@ -30,5 +30,13 @@ prueba('nombre de máximo 32 letras', len(V.limpia_nombre('x' * 80)) == 32)
 d = json.load(open(os.environ['SOBRES_VOTOS_FILE']))
 prueba('se guarda por plan y por dispositivo', set(d) == {'examen'} and set(d['examen']) == {'vaaaaaaaa1', 'vbbbbbbbb2'})
 
+# Votos de prueba borrados: sólo ese registro exacto desaparece; si el mismo teléfono vota otra vez, cuenta.
+d = json.load(open(os.environ['SOBRES_VOTOS_FILE']))
+d['examen']['vvav1kXXXXXX'] = {'nombre': 'chris', 'voto': 'sobres', 't': 1796054028100}
+json.dump(d, open(os.environ['SOBRES_VOTOS_FILE'], 'w'))
+prueba('el voto de prueba borrado ya no aparece', not any(x['nombre'] == 'chris' for x in V.lista('examen', fresco=True)))
+err, L = V.votar('examen', 'vvav1kXXXXXX', 'chris', 'sobres')
+prueba('si ese teléfono vuelve a votar, su voto nuevo sí cuenta', any(x['nombre'] == 'chris' for x in L))
+
 print('✓ todas pasaron' if not fallas else '✗ fallaron: ' + ', '.join(fallas))
 sys.exit(1 if fallas else 0)
